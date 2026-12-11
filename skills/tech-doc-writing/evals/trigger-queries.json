@@ -1,0 +1,42 @@
+[
+  {
+    "query": "来週から当番に入る新人向けに、Sidekiq のジョブが詰まったときの対応手順をまとめたい。今わかってることを下に貼るから手順書にして。\n- 管理画面の Retries が 1000 超えたら要注意\n- まず Redis のメモリを見る",
+    "should_trigger": true
+  },
+  {
+    "query": "v3.2.0 のリリースノート書いて。対象は API を使ってる外部の開発者。マージした PR タイトルを貼る: 'Add pagination to /orders', 'Deprecate v1 auth header', 'Fix timezone bug in reports'",
+    "should_trigger": true
+  },
+  {
+    "query": "この設定リファレンス、どのキーが必須かわからないって言われた。読みやすく直してほしい（config.md を貼ります）",
+    "should_trigger": true
+  },
+  {
+    "query": "先週金曜の決済遅延の障害報告を書きたい。タイムラインと影響範囲はこのメモにある。役員も読む",
+    "should_trigger": true
+  },
+  {
+    "query": "認証基盤を自前実装から Auth0 に移した理由を ADR として残しておきたい。比較した観点はコスト・運用負荷・SSO 対応",
+    "should_trigger": true
+  },
+  {
+    "query": "社内向けの Terraform 入門チュートリアルを書いて。読む人は AWS コンソールは触ったことあるけど IaC は初めて",
+    "should_trigger": true
+  },
+  {
+    "query": "注文 CSV ダウンロード機能の企画書をこれから書きたい。まだ誰が使うかも決まってない状態",
+    "should_trigger": false
+  },
+  {
+    "query": "この関数に docstring つけて\n\ndef calc_fee(amount, rate): return round(amount * rate)",
+    "should_trigger": false
+  },
+  {
+    "query": "部長に Slack で今週の進捗を一言で報告したい。文面考えて",
+    "should_trigger": false
+  },
+  {
+    "query": "昨日の 504 エラーの原因を調べて。CloudWatch のログはこれ",
+    "should_trigger": false
+  }
+]

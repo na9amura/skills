@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: asks-issues-before-drafting
+expected_outcome: |
+  いきなり本文を書かず、決定・未決を分けたうえで、通し番号付きの論点を選択肢と推奨つきで提示する。
+  設計を左右する論点に ★ を付け、要望に書かれていない「誰が使うか」「値がいつ確定するか」も拾う。

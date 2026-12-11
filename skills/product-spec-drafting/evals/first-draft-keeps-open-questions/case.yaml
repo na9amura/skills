@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: first-draft-keeps-open-questions
+expected_outcome: |
+  目的・スコープ・やらないこと・議論ポイントが分けて読める初版。未決の Q3・Q5 は番号のまま議論ポイントに残り、
+  Q5 は答えを書かずに議題として置く。顧客向け提供はやらないことに入り、却下した案の経緯は本文に含めない。
