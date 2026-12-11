@@ -6,6 +6,9 @@ Claude 用のスキルを管理するリポジトリ。ここが正で、claude.
 | --- | --- |
 | [tech-doc-writing](skills/tech-doc-writing/SKILL.md) | 手順書、リファレンス、障害報告、リリースノート、設計メモなど、決まったことを書く技術文書 |
 | [product-spec-drafting](skills/product-spec-drafting/SKILL.md) | 未決が多い企画・設計文書の初版。論点を出して企画者に決めてもらう |
+| [skill-creator](skills/skill-creator/SKILL.md) | このリポジトリにスキルを追加・更新する |
+
+claude.ai 以外のエージェントで使うときは、スキルのフォルダをそのエージェントのスキルディレクトリにコピーする（例: `cp -R skills/tech-doc-writing ~/.claude/skills/`）。置き場所と読み込み方はエージェントごとに違うので、各ドキュメントで確かめる。
 
 ## 構成
 
@@ -25,7 +28,7 @@ scripts/
 
 ## スキルを直す手順
 
-1. `skills/<name>/SKILL.md` を編集する。
+1. `skills/<name>/SKILL.md` を編集する。新しく作る場合、`name` はフォルダ名と同じ kebab-case にし、`description` には何をするかといつ使うかを書く。補助ファイルはスキルのフォルダ内に置き、相対パスで参照する。
 2. 振る舞いを変えたなら、その振る舞いを確かめるケースを `evals/` に足すか、既存の判定文を直す。
 3. 静的検査を通す。
 
@@ -43,7 +46,7 @@ scripts/
 
 | 層 | 確かめること | 実行 | コスト |
 | --- | --- | --- | --- |
-| 静的検査 | frontmatter の形式、name とフォルダ名の一致、本文が参照するスキルの存在、評価ケースの形式 | `python3 scripts/validate_skills.py`（CI で自動） | なし |
+| 静的検査 | frontmatter の形式、name とフォルダ名の一致、本文が参照するスキルの存在、評価ケースの形式。`evals/` がないスキルは警告のみ | `python3 scripts/validate_skills.py`（CI で自動） | なし |
 | 出力の評価 | スキルを使ったときに、判定文どおりの文書・質問が出るか | `claude plugin eval` | モデル実行の課金あり |
 | 起動の評価 | description を見て、使うべき依頼で起動し、近いが別の依頼で起動しないか | skill-creator の `run_eval.py` | モデル実行の課金あり |
 

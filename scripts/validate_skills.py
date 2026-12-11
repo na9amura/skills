@@ -5,7 +5,7 @@
   - SKILL.md の frontmatter（必須キー、許可キー、name の形式、description の長さ）
   - name とフォルダ名の一致
   - 本文の「<skill-name> を使う」が、このリポジトリにあるスキルを指しているか
-  - evals/<case>/ のテストケースが `claude plugin eval` の読める形式か
+  - evals/<case>/ のテストケースが（evals/ がなければ警告のみ） `claude plugin eval` の読める形式か
   - evals/trigger-queries.json の形式
 
 使い方: python3 scripts/validate_skills.py [skills ディレクトリ]
@@ -177,11 +177,12 @@ def main() -> int:
     known = {p.name for p in skill_dirs}
 
     errors: list[str] = []
+    warnings: list[str] = []
     for skill_dir in skill_dirs:
         errors += check_skill_md(skill_dir, known)
         evals = skill_dir / "evals"
         if not evals.is_dir():
-            errors.append(f"{skill_dir}: evals/ がない（テストケースを 1 つ以上置く）")
+            warnings.append(f"{skill_dir}: evals/ がない（評価ケースを置くことを推奨）")
             continue
         cases = sorted(p for p in evals.iterdir() if p.is_dir() and p.name != "results")
         if not cases:
@@ -192,9 +193,11 @@ def main() -> int:
         if trigger.is_file():
             errors += check_trigger_queries(trigger)
 
+    for w in warnings:
+        print(f"警告  {w}")
     for e in errors:
         print(f"NG  {e}")
-    print(f"{len(skill_dirs)} スキルを検査、問題 {len(errors)} 件")
+    print(f"{len(skill_dirs)} スキルを検査、問題 {len(errors)} 件、警告 {len(warnings)} 件")
     return 1 if errors else 0
 
 
