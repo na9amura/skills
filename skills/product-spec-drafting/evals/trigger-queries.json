@@ -1,0 +1,42 @@
+[
+  {
+    "query": "請求書の一括発行機能の企画書の初版を作りたい。CS からは『月末に 1 社ずつ発行するのがつらい』とだけ要望が来てる",
+    "should_trigger": true
+  },
+  {
+    "query": "新しい通知設定画面の要件定義のたたき台を作って。まだ決まってないことが多いけど、来週の開発キックオフで叩きたい",
+    "should_trigger": true
+  },
+  {
+    "query": "PdM から『権限管理をもっと細かくしたい』とだけ言われた。設計メモを書き始めたいので、まず論点を出して",
+    "should_trigger": true
+  },
+  {
+    "query": "在庫アラート機能の仕様書を起こしたい。閾値を誰が設定するか、通知先をどうするかはまだ未定",
+    "should_trigger": true
+  },
+  {
+    "query": "営業が言ってる『見積もりの複製機能』を企画にまとめたい。Biz と CS も読むので背景から書いてほしい",
+    "should_trigger": true
+  },
+  {
+    "query": "先週の定例の議事録をまとめて。録音の文字起こしを貼る",
+    "should_trigger": false
+  },
+  {
+    "query": "Redis を採用した理由を ADR にまとめて。決定済みで、比較した候補は Memcached と DynamoDB",
+    "should_trigger": false
+  },
+  {
+    "query": "この v2.4 のリリースノートの文章、読みにくいので直して",
+    "should_trigger": false
+  },
+  {
+    "query": "完成済みの仕様書を読んで、実装タスクに分解してチケット案を出して",
+    "should_trigger": false
+  },
+  {
+    "query": "競合 3 社の料金プランを比較した調査レポートを書いて",
+    "should_trigger": false
+  }
+]

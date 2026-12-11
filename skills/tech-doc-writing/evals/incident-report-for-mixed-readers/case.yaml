@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: incident-report-for-mixed-readers
+expected_outcome: |
+  何が起きたか、誰がどう困ったか、なぜ起きたか、どう止めたか、再発をどう防ぐかの順で読める障害報告。
+  未決の再発防止策と未調査の理由は節を消さずに未決・未確認と明記し、CS も読める言葉で書く。

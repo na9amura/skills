@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: rewrite-appended-section
+expected_outcome: |
+  追記を積み重ねた節が、白紙から書いた現在の手順（Node 20、pnpm）に書き直されている。
+  変更履歴や旧手順への誘導は残らず、npm を使わない注意は操作の前にある。
