@@ -2,7 +2,7 @@
 tags: [tech-doc-writing]
 max_turns: 20
 timeout_seconds: 600
-allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
+allowed_tools: [Read, Glob, Grep, Skill, Write, Edit]
 ---
 
 来週から当番に入る人向けに、ステージング環境で DB マイグレーションが途中で失敗したときの復旧手順書を書いて。Slack で集めたメモを貼るので、Markdown で。

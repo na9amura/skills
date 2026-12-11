@@ -2,7 +2,7 @@
 tags: [tech-doc-writing]
 max_turns: 20
 timeout_seconds: 600
-allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
+allowed_tools: [Read, Glob, Grep, Skill, Write, Edit]
 ---
 
 昨日の障害の報告を書いて。読むのは開発部全体と CS チーム。メモは以下。

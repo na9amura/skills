@@ -62,7 +62,7 @@ Claude Code v2.1.269 以降が要る。スキルのフォルダで実行する�
 
 ```sh
 cd skills/tech-doc-writing
-claude plugin eval . --allow-tools Write,Edit,Bash
+claude plugin eval . --runs 1 --allow-tools Write,Edit
 ```
 
 判定文は「スキルなしでは落ち、スキルありで通る」ものにする。どちらでも通る判定文は、スキルの効果を測れていない。結果を見て、差が出ない判定文は書き直す。

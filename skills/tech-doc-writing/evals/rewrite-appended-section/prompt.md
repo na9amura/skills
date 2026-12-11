@@ -2,7 +2,7 @@
 tags: [tech-doc-writing]
 max_turns: 20
 timeout_seconds: 600
-allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
+allowed_tools: [Read, Glob, Grep, Skill, Write, Edit]
 ---
 
 この README の「セットアップ」節を直して。
