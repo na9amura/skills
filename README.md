@@ -1,6 +1,6 @@
 # skills
 
-Claude 用のスキルを管理するリポジトリ。ここが正で、claude.ai のアカウントスキルにはここから反映する。
+Claude 用のスキルを管理するリポジトリ。ここが正で、claude.ai にはプラグインマーケットプレイスとして取り込む。
 
 | スキル | 使う場面 |
 | --- | --- |
@@ -14,7 +14,7 @@ claude.ai 以外のエージェントで使うときは、スキルのフォル�
 
 ```
 skills/<name>/
-├── SKILL.md                  # スキル本体。claude.ai に上げるのはこのフォルダ（evals/ を除く）
+├── SKILL.md                  # スキル本体
 └── evals/
     ├── <case>/               # 出力の評価ケース。`claude plugin eval` が読む形式
     │   ├── prompt.md         # 実行設定とユーザーの入力
@@ -22,8 +22,9 @@ skills/<name>/
     │   └── graders/NN-*.md   # 判定文。1 ファイル 1 項目
     └── trigger-queries.json  # description で正しく起動するかの評価クエリ
 scripts/
-├── validate_skills.py        # 静的検査
-└── package_skill.sh          # アップロード用 zip を dist/ に作る
+└── validate_skills.py        # 静的検査
+.claude-plugin/
+└── marketplace.json          # claude.ai・Claude Code に配布するプラグインの定義
 ```
 
 ## スキルを直す手順
@@ -75,12 +76,29 @@ skill-creator の `scripts/run_eval.py` / `run_loop.py` に `--eval-set` で渡�
 
 ## claude.ai への反映
 
-claude.ai のアカウントスキルはこのリポジトリと自動では同期しない。マージ後に手で上げる。
+このリポジトリはプラグインマーケットプレイス `na9amura-skills` になっている（`.claude-plugin/marketplace.json`）。tech-doc-writing と product-spec-drafting は、プラグイン `doc-writing` としてまとめて配布する。skill-creator は含めない。
+
+| 対象 | 状態 |
+| --- | --- |
+| tech-doc-writing | プラグイン `doc-writing` に含める |
+| product-spec-drafting | プラグイン `doc-writing` に含める |
+| skill-creator | 対象外。claude.ai では Anthropic 提供の skill-creator を使う |
+
+スキルを追加して配布するときは、`marketplace.json` の `skills` に `./skills/<name>` を足す。足さないスキルは配布されない。
+
+### 初回の登録
+
+1. claude.ai の Customize → Plugins で、Add → Add marketplace → Add from a repository を選ぶ。
+2. `na9amura/skills` を入力する。
+3. 表示されたプラグイン `doc-writing` を Install する。
+
+Claude Code では次のとおり。
 
 ```sh
-scripts/package_skill.sh tech-doc-writing   # dist/tech-doc-writing.zip ができる
+/plugin marketplace add na9amura/skills
+/plugin install doc-writing@na9amura-skills
 ```
 
-claude.ai のスキル設定で、同名のスキルにこの zip をアップロードする。
+### 変更の反映
 
-SKILL.md だけの変更なら、Claude に「リポジトリの skills/<name>/SKILL.md の内容でアカウントスキルを更新して」と頼む方法もある。保存前にレビューカードで差分を確認できる。
+main にマージしたあと、claude.ai の Customize → Plugins で、マーケットプレイス `na9amura-skills` の Update を押す。`version` を指定していないので、最新のコミットが取り込まれる。
