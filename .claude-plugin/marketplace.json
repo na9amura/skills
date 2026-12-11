@@ -1,0 +1,19 @@
+{
+  "name": "na9amura-skills",
+  "owner": {
+    "name": "na9amura"
+  },
+  "description": "na9amura が管理する Claude 用スキル",
+  "plugins": [
+    {
+      "name": "doc-writing",
+      "source": "./",
+      "description": "技術文書（tech-doc-writing）と企画・設計文書の初版（product-spec-drafting）を書くためのスキル",
+      "strict": false,
+      "skills": [
+        "./skills/tech-doc-writing",
+        "./skills/product-spec-drafting"
+      ]
+    }
+  ]
+}
