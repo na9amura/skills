@@ -22,7 +22,7 @@ skills/<name>/
     │   └── graders/NN-*.md   # 判定文。1 ファイル 1 項目
     └── trigger-queries.json  # description で正しく起動するかの評価クエリ
 scripts/
-├── validate_skills.py        # 静的検査。CI で PR ごとに実行
+├── validate_skills.py        # 静的検査
 └── package_skill.sh          # アップロード用 zip を dist/ に作る
 ```
 
@@ -37,7 +37,7 @@ scripts/
    python3 scripts/validate_skills.py
    ```
 
-4. PR を出す。CI（`.github/workflows/validate-skills.yml`）が同じ検査を実行する。
+4. PR を出す。
 5. マージ後、claude.ai に反映する（下記）。
 
 ## テスト
@@ -46,7 +46,7 @@ scripts/
 
 | 層 | 確かめること | 実行 | コスト |
 | --- | --- | --- | --- |
-| 静的検査 | frontmatter の形式、name とフォルダ名の一致、本文が参照するスキルの存在、評価ケースの形式。`evals/` がないスキルは警告のみ | `python3 scripts/validate_skills.py`（CI で自動） | なし |
+| 静的検査 | frontmatter の形式、name とフォルダ名の一致、本文が参照するスキルの存在、評価ケースの形式。`evals/` がないスキルは警告のみ | `python3 scripts/validate_skills.py` | なし |
 | 出力の評価 | スキルを使ったときに、判定文どおりの文書・質問が出るか | `claude plugin eval` | モデル実行の課金あり |
 | 起動の評価 | description を見て、使うべき依頼で起動し、近いが別の依頼で起動しないか | skill-creator の `run_eval.py` | モデル実行の課金あり |
 
